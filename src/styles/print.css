@@ -1,0 +1,100 @@
+/**
+ * Print Styles for ATS-Compliant CV
+ * Ensures CV looks professional when printed or saved as PDF
+ */
+
+@media print {
+  /* Hide non-essential elements */
+  header,
+  .export-options,
+  .editor,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Show only the CV preview */
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  /* CV Preview container */
+  #cv-preview {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 20mm;
+    box-shadow: none !important;
+    background: white;
+    page-break-after: auto;
+  }
+
+  /* Prevent page breaks inside elements */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    page-break-after: avoid;
+    page-break-inside: avoid;
+  }
+
+  section {
+    page-break-inside: avoid;
+  }
+
+  article {
+    page-break-inside: avoid;
+  }
+
+  /* Ensure text is black for printing */
+  * {
+    color: #000 !important;
+    background: transparent !important;
+  }
+
+  /* Links should not be underlined in print */
+  a {
+    text-decoration: none !important;
+  }
+
+  /* Optimize font sizes for print */
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* Remove shadows and borders that don't print well */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  /* Ensure borders remain visible */
+  .section-border {
+    border-bottom: 2px solid #000 !important;
+  }
+}
+
+/* Screen-only styles for better preview */
+@media screen {
+  .preview-container {
+    background: #ccc;
+    padding: 20px;
+  }
+
+  #cv-preview {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin: 0 auto;
+  }
+}
+
+/* High-resolution display optimization */
+@media screen and (min-resolution: 2dppx) {
+  #cv-preview {
+    image-rendering: crisp-edges;
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
