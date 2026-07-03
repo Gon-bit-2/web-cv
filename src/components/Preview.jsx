@@ -2,22 +2,33 @@ import React from "react";
 import { useCV } from "../context/CVContextDefinition";
 import ATSTemplate from "./templates/ATSTemplate";
 import HarvardTemplate from "./templates/HarvardTemplate";
+import TechModernTemplate from "./templates/TechModernTemplate";
 import ExportOptions from "./ExportOptions";
 
+/** Danh sách các template CV có sẵn */
 const templates = [
   { id: "ats", label: "📄 ATS Classic" },
   { id: "harvard", label: "🎓 Harvard" },
+  { id: "techmodern", label: "💻 Tech Modern" },
 ];
 
 const Preview = () => {
   const { cvData, sectionVisibility, selectedTemplate, setSelectedTemplate } =
     useCV();
 
+  /** Render template CV dựa trên lựa chọn của người dùng */
   const renderTemplate = () => {
     switch (selectedTemplate) {
       case "harvard":
         return (
           <HarvardTemplate
+            cvData={cvData}
+            sectionVisibility={sectionVisibility}
+          />
+        );
+      case "techmodern":
+        return (
+          <TechModernTemplate
             cvData={cvData}
             sectionVisibility={sectionVisibility}
           />
